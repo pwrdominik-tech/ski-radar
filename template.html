@@ -160,7 +160,7 @@ footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
     <div><h3>Temperatur und Wind, 15 Punkte</h3><p>Abzug, wenn es oben wärmer als 2 °C wird oder der Wind über 25 km/h liegt. Regen kostet 8 Punkte pro mm.</p></div>
   </div>
   <div class="meth">
-    <div><h3>Pistenberichte</h3><p>Gemeldete Schneehöhe Tal und Berg sowie offene Lifte, Stand /*REPDATE*/, abgelesen auf bergfex.at. Wo es einen Bericht gibt, ersetzt er den Modellwert. Gebiete ohne offene Lifte stehen nicht in der Top 10.</p></div>
+    <div><h3>Pistenberichte</h3><p>Gemeldete Schneehöhe Tal und Berg sowie offene Lifte, Stand /*REPDATE*/. Wo es einen Bericht gibt, ersetzt er den Modellwert. Ist der Bericht älter als 2 Tage, nutzt die Seite automatisch wieder die Modellwerte, damit nie veraltete Zahlen angezeigt werden. Gebiete ohne offene Lifte stehen nicht in der Top 10.</p></div>
     <div><h3>Schneefall-Prognose</h3><p>Vier Wettermodelle über Open-Meteo: DWD ICON, ECMWF, NOAA GFS und Météo-France. Angezeigt wird die Spanne von niedrigster bis höchster Prognose.</p></div>
     <div><h3>Wetter am Skitag</h3><p>Sonne, Temperatur, Wind und Regen aus dem besten Modell für die Region (Open-Meteo), berechnet auf mittlerer Höhe des Gebiets.</p></div>
   </div>
@@ -176,6 +176,7 @@ const W=/*WEATHER*/;
 const GEO=/*GEO*/;
 const M=/*MODELS*/;
 const EUR={"€":1,"CHF":1.07};
+const REPISO="/*REPISO*/";
 const CITIES=[["München",48.137,11.575],["Augsburg",48.371,10.898],["Nürnberg",49.452,11.077],["Stuttgart",48.776,9.18],["Frankfurt",50.11,8.682],["Köln",50.938,6.96],["Berlin",52.52,13.405],["Hamburg",53.551,9.994],["Zürich",47.377,8.541],["Wien",48.208,16.373],["Innsbruck",47.269,11.404],["Salzburg",47.809,13.055],["Mailand",45.464,9.19]];
 const LAND={DE:"Deutschland",AT:"Österreich",CH:"Schweiz",IT:"Italien"};
 const BANDS=[[70,"Richtig geil","Viel Schnee, gutes Wetter","var(--b3)"],[50,"Okay","Fahrbar, aber noch nicht perfekt","var(--b2)"],[20,"Mittel","Wenig Schnee, teils noch grüne Flecken","var(--b1)"],[0,"Katastrophal","Kaum Schnee oder schlechtes Wetter","var(--b0)"]];
@@ -193,9 +194,10 @@ const wd=d=>pd(d).toLocaleDateString("de-DE",{weekday:"short"});
 const WC=c=>c===0?"klar":c<=2?"heiter":c===3?"bewölkt":c<=48?"Nebel":c<=57?"Niesel":c<=67?"Regen":c<=77?"Schnee":c<=82?"Schauer":c<=86?"Schneeschauer":"Gewitter";
 const hav=(a,b,c,d)=>{const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const repFresh=(pd(W.ts.slice(0,10))-pd(REPISO))/864e5<=2;
 function dayScore(i,d){
   const[dep,sn,rn,tx,tn,sh,wi,wc]=W.r[i];
-  const a=AREAS[i],r=a.rep,hasRep=r&&r[1]!=null;
+  const a=AREAS[i],r=repFresh?a.rep:null,hasRep=r&&r[1]!=null;
   const base=hasRep?(r[0]!=null?(r[0]+r[1])/2:r[1]):dep*100;
   const depth=Math.round(base+sn.slice(ti+1,d+1).reduce((s,v)=>s+v,0));
   const fresh=Math.round(sn.slice(Math.max(0,d-3),d+1).reduce((s,v)=>s+v,0));

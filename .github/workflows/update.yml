@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -19,3 +20,9 @@ jobs:
           git add raw.json models.json index.html
           git commit -m "Wetterdaten aktualisiert" || echo "keine Änderung"
           git push
+      # Keepalive: GitHub pausiert Zeitpläne nach 60 Tagen ohne Aktivität.
+      # Dieser Schritt schaltet den Workflow bei jedem Lauf wieder aktiv, damit er nie pausiert.
+      - name: Workflow aktiv halten
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/update.yml/enable"
