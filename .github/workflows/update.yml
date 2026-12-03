@@ -1,0 +1,21 @@
+name: Wetterdaten aktualisieren
+on:
+  schedule:
+    - cron: "0 5 * * *"   # täglich 06:00 Uhr (Winterzeit)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python3 update.py
+      - run: |
+          git config user.name "ski-radar-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add raw.json models.json index.html
+          git commit -m "Wetterdaten aktualisiert" || echo "keine Änderung"
+          git push

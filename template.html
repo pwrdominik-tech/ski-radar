@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ski-Radar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>/*LEAFLETCSS*/</style>
+<style>
+/* VOICE: entspannt, sportlich, wie eine Bergbahn-App bei Nacht vor dem Skitag.
+   IDEA: Liftstatus-Tafel an der Talstation: Ampel-Wertung, Pistenmarker, Skipass.
+   PICTURE: große Satellitenkarte der Alpen mit nummerierten Markern in Ampelfarbe und dem eigenen Standort.
+   COLOUR and TYPE: durchgehend Nachtblau #071521 mit Eisblau #8fd3ff; Ampel rot/orange/gelbgrün/grün nur für die Wertung; Barlow Condensed + Barlow.
+   LAYOUT: Kopf mit Steuerung, Karte volle Breite, darunter Tafel als Kachelraster, alle Gebiete, Methode. */
+:root{color-scheme:dark;--bg:#071521;--bg2:#0b1d2e;--panel:#102638;--panel2:#15304a;--ink:#eaf2f8;--mut:#9fb6c8;--ice:#8fd3ff;--line:#1f3a55;
+--b0:#ff5a4e;--b1:#ffa53d;--b2:#d9e85a;--b3:#3ee08f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:linear-gradient(180deg,#0a2236 0,var(--bg) 520px) var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(26px,3vw,32px)}h3{font-size:21px}
+a{color:var(--ice)}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.sub{color:var(--mut);margin:8px 0 0;max-width:64ch}
+.ctl{display:flex;flex-wrap:wrap;gap:14px 22px;margin-top:22px;align-items:end}
+.ctl label,.grp>span{display:grid;gap:5px;font-size:14px;color:var(--mut)}
+.grp{display:grid;gap:5px}
+select{font:16px Barlow,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button,.chip,.loc{min-height:42px;padding:0 16px;border-radius:9px;border:0;background:transparent;color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--ice);color:#06202f}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);min-width:52px}
+.chip[aria-pressed=true]{background:var(--panel2);border-color:var(--ice);color:var(--ice)}
+.loc{border:1px solid var(--ice);color:var(--ice)}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-top:14px}
+.days[hidden]{display:none}
+.days button{flex:none;min-height:52px;padding:4px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px/1.15 Barlow,sans-serif;cursor:pointer}
+.days button small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.days button[aria-pressed=true]{border-color:var(--ice);background:var(--panel2)}
+.msg{font-size:14px;color:var(--mut);margin-top:10px;min-height:1.4em}
+#map{height:clamp(380px,58vh,620px);border-radius:16px;border:1px solid var(--line);background:#0d2236;z-index:0}
+.mapnote{font-size:13px;color:var(--mut);margin-top:8px}
+.leaflet-container{font:14px Barlow,sans-serif}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.leaflet-popup-content{margin:12px 14px}
+.leaflet-container a.leaflet-popup-close-button{color:var(--mut)}
+.leaflet-control-attribution{background:rgba(7,21,33,.75)!important;color:var(--mut)}
+.leaflet-control-attribution a{color:var(--ice)}
+.leaflet-bar a{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.pin{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 17px "Barlow Condensed",sans-serif;color:#081420;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.me{width:18px;height:18px;border-radius:50%;background:#2f8cff;border:3px solid #fff;box-shadow:0 0 0 8px rgba(47,140,255,.3)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 20px;font-size:14px;color:var(--mut)}
+.legend b{color:var(--ink);font-weight:600}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.wk{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.wk p{margin:0;color:var(--mut);font-size:14px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px;cursor:pointer;transition:border-color .2s}
+.card:hover{border-color:#36597a}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.rk{font:700 30px/1 "Barlow Condensed",sans-serif;color:var(--mut);width:30px}
+.nm{font:700 23px/1.1 "Barlow Condensed",sans-serif}
+.rg{font-size:14px;color:var(--mut)}
+.sc{width:62px;height:62px;border-radius:14px;display:grid;place-items:center;align-content:center;color:#081420;font:700 28px/1 "Barlow Condensed",sans-serif}
+.sc small{font:600 11px Barlow,sans-serif;margin-top:2px}
+.verdict{font-size:14px;font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.facts div{background:var(--bg2);border-radius:10px;padding:8px 10px}
+.facts b{display:block;font:700 20px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.facts span{font-size:13px;color:var(--mut)}
+.wx{font-size:14px;color:var(--mut)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--bg2)}
+.btn.pri{background:var(--ice);border-color:var(--ice);color:#06202f}
+.empty{padding:24px;border:1px dashed var(--line);border-radius:14px;color:var(--mut)}
+.tbl{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left}
+tr:last-child td{border-bottom:0}
+th{font:600 14px Barlow,sans-serif;color:var(--mut);cursor:pointer;user-select:none;white-space:nowrap;background:var(--bg2)}
+th[aria-sort]{color:var(--ice)}th[aria-sort=descending]::after{content:" ▾"}th[aria-sort=ascending]::after{content:" ▴"}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;min-width:40px;text-align:center;padding:2px 8px;border-radius:8px;color:#081420;font-weight:700}
+.meth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px;margin-top:16px}
+.meth div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.meth p{margin:6px 0 0;color:var(--mut)}
+.note{font-size:14px;color:var(--mut);max-width:80ch;margin-top:18px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.nav a{padding:8px 14px;border-radius:20px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.kitctl{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:end;margin:16px 0 20px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kitctl label{display:grid;gap:5px;font-size:14px;color:var(--mut)}
+input[type=number]{font:600 18px Barlow,sans-serif;min-height:44px;width:140px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
+.kits{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px}
+.kit{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px;align-content:start}
+.kit .sum{font:700 34px/1 "Barlow Condensed",sans-serif;color:var(--ice)}
+.kit .sum small{font:500 14px Barlow,sans-serif;color:var(--mut)}
+.kit ul{list-style:none;margin:0;padding:0;font-size:15px}
+.kit li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line)}
+.kit li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:8px;background:var(--panel2);color:var(--ice);margin-right:6px}
+footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(8em + 14px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.facts b{font-size:18px}}
+@media(prefers-reduced-motion:no-preference){.card{animation:up .4s ease-out both}@keyframes up{from{transform:translateY(8px);opacity:0}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1 id="title">Ski-Radar</h1>
+  <p class="sub">Wo lohnt sich Skifahren gerade? Schnee, Neuschnee, Sonne, Temperatur und Wind für 30 Skigebiete in Deutschland, Österreich, der Schweiz und Italien.</p>
+  <div class="ctl">
+    <div class="grp"><span>Ansicht</span><div class="seg" id="mode"><button data-m="we" aria-pressed="true">Wochenende</button><button data-m="day" aria-pressed="false">Täglich</button></div></div>
+    <label>Startort<select id="from"></select></label>
+    <div class="grp"><span>&nbsp;</span><button class="loc" id="geo">Meinen Standort nutzen</button></div>
+    <label>Maximale Entfernung<select id="rad"><option value="9999">egal</option><option value="150">bis 150 km</option><option value="250">bis 250 km</option><option value="350">bis 350 km</option><option value="500">bis 500 km</option></select></label>
+    <div class="grp"><span>Länder</span><div class="chips" id="cty"></div></div>
+  </div>
+  <div class="days" id="days" hidden></div>
+  <nav class="nav"><a href="#top10">Top 10</a><a href="#kits">Wochenend-Kits</a><a href="#alle">Alle Gebiete</a><a href="#quellen">Quellen und Methode</a></nav>
+  <div class="msg" id="msg" role="status"></div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div id="map" role="region" aria-label="Karte der Skigebiete"></div>
+  <p class="mapnote" id="mapnote">Tippe auf einen Marker oder eine Kachel, um das Gebiet auf der Karte zu sehen.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="wk" id="top10"><h2 id="wkh">Top 10</h2><p id="stamp"></p></div>
+  <div class="legend" id="legend"></div>
+  <div class="board" id="board"></div>
+</div></section>
+
+<section class="band" style="padding-top:0" id="kits"><div class="wrap">
+  <div class="wk"><h2 id="kith">Wochenend-Kits</h2><p>Skipass, Hotel, Essen und Anfahrt in einem Paket</p></div>
+  <div class="kitctl">
+    <label>Mein Budget pro Person (max.)<input type="number" id="budget" min="100" max="5000" step="50" value="400" inputmode="numeric"></label>
+    <label>Personen<select id="pers"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+    <label>Dauer<select id="dur"><option value="2">2 Tage (Sa und So, 1 Nacht)</option><option value="2.5">2,5 Tage (ab Fr Mittag, 2 Nächte)</option><option value="3">3 Tage (Fr bis So, 3 Nächte)</option></select></label>
+  </div>
+  <div class="kits" id="kitlist"></div>
+  <p class="note">Alle Preise sind Schätzungen pro Person: Skipass laut Preisliste, Hotel als Richtwert pro Nacht im Doppelzimmer mit Frühstück (Budget, Mittel, Komfort, je nach Preisniveau des Orts), Essen am Berg ca. 40 € pro Tag, Anfahrt mit dem Auto inkl. Vignette, geteilt durch die Personen. Echte Hotelpreise siehst du über „Hotel suchen“ mit deinen Daten.</p>
+</div></section>
+
+<section class="band" style="padding-top:0" id="alle"><div class="wrap">
+  <h2 style="margin-bottom:16px" id="allh">Alle Gebiete</h2>
+  <div class="tbl"><table class="stack" id="all"><thead><tr><th data-k="name">Skigebiet</th><th data-k="c">Land</th><th class="n" data-k="score" aria-sort="descending">Wertung</th><th class="n" data-k="depth">Schnee</th><th class="n" data-k="fresh">Neuschnee</th><th class="n" data-k="sun">Sonne</th><th class="n" data-k="tmax">Max. °C</th><th class="n" data-k="dist">Entfernung</th><th class="n" data-k="price">Tageskarte</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 id="quellen">Quellen und Methode</h2>
+  <div class="meth">
+    <div><h3>Schneehöhe, 50 Punkte</h3><p>Schneehöhe auf mittlerer Höhe des Gebiets. Volle Punkte ab 100 cm. Unter 10 cm gibt es höchstens 19 Punkte, unter 25 cm höchstens 49.</p></div>
+    <div><h3>Neuschnee, 20 Punkte</h3><p>Schneefall der drei Tage davor plus des Tages selbst. Volle Punkte ab 30 cm.</p></div>
+    <div><h3>Sonne, 15 Punkte</h3><p>Sonnenstunden am Skitag. Volle Punkte ab 8 Stunden.</p></div>
+    <div><h3>Temperatur und Wind, 15 Punkte</h3><p>Abzug, wenn es oben wärmer als 2 °C wird oder der Wind über 25 km/h liegt. Regen kostet 8 Punkte pro mm.</p></div>
+  </div>
+  <div class="meth">
+    <div><h3>Pistenberichte</h3><p>Gemeldete Schneehöhe Tal und Berg sowie offene Lifte, Stand /*REPDATE*/, abgelesen auf bergfex.at. Wo es einen Bericht gibt, ersetzt er den Modellwert. Gebiete ohne offene Lifte stehen nicht in der Top 10.</p></div>
+    <div><h3>Schneefall-Prognose</h3><p>Vier Wettermodelle über Open-Meteo: DWD ICON, ECMWF, NOAA GFS und Météo-France. Angezeigt wird die Spanne von niedrigster bis höchster Prognose.</p></div>
+    <div><h3>Wetter am Skitag</h3><p>Sonne, Temperatur, Wind und Regen aus dem besten Modell für die Region (Open-Meteo), berechnet auf mittlerer Höhe des Gebiets.</p></div>
+  </div>
+  <p class="note">Am Wochenende zählt der Schnitt aus Samstag und Sonntag. Fehlt ein Pistenbericht, wird die Modell-Schneehöhe ohne Kunstschnee genutzt, auf den Pisten liegt dann oft mehr. Preise sind ca. Werte für eine Erwachsenen-Tageskarte der Saison 2025/26, viele Gebiete haben dynamische Preise. Bitte vor der Fahrt prüfen, ob das Gebiet geöffnet hat.</p>
+</div></section>
+<footer class="band"><div class="wrap">Ski-Radar, Version 2. Satellitenbild: Esri World Imagery. Grenzen: Natural Earth.</div></footer>
+
+<script>/*LEAFLETJS*/</script>
+<script>
+{
+const AREAS=/*AREAS*/;
+const W=/*WEATHER*/;
+const GEO=/*GEO*/;
+const M=/*MODELS*/;
+const EUR={"€":1,"CHF":1.07};
+const CITIES=[["München",48.137,11.575],["Augsburg",48.371,10.898],["Nürnberg",49.452,11.077],["Stuttgart",48.776,9.18],["Frankfurt",50.11,8.682],["Köln",50.938,6.96],["Berlin",52.52,13.405],["Hamburg",53.551,9.994],["Zürich",47.377,8.541],["Wien",48.208,16.373],["Innsbruck",47.269,11.404],["Salzburg",47.809,13.055],["Mailand",45.464,9.19]];
+const LAND={DE:"Deutschland",AT:"Österreich",CH:"Schweiz",IT:"Italien"};
+const BANDS=[[70,"Richtig geil","Viel Schnee, gutes Wetter","var(--b3)"],[50,"Okay","Fahrbar, aber noch nicht perfekt","var(--b2)"],[20,"Mittel","Wenig Schnee, teils noch grüne Flecken","var(--b1)"],[0,"Katastrophal","Kaum Schnee oder schlechtes Wetter","var(--b0)"]];
+const band=s=>BANDS.find(b=>s>=b[0]);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const today=W.ts.slice(0,10);
+const ti=Math.max(0,W.t.indexOf(today));
+let sa=W.t.findIndex((d,i)=>i>=ti&&pd(d).getDay()===6);
+if(sa<0||sa+1>=W.t.length)sa=Math.min(ti,W.t.length-2);
+const su=sa+1;
+const fmt=d=>pd(d).toLocaleDateString("de-DE",{day:"numeric",month:"long"});
+const wd=d=>pd(d).toLocaleDateString("de-DE",{weekday:"short"});
+const WC=c=>c===0?"klar":c<=2?"heiter":c===3?"bewölkt":c<=48?"Nebel":c<=57?"Niesel":c<=67?"Regen":c<=77?"Schnee":c<=82?"Schauer":c<=86?"Schneeschauer":"Gewitter";
+const hav=(a,b,c,d)=>{const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+function dayScore(i,d){
+  const[dep,sn,rn,tx,tn,sh,wi,wc]=W.r[i];
+  const a=AREAS[i],r=a.rep,hasRep=r&&r[1]!=null;
+  const base=hasRep?(r[0]!=null?(r[0]+r[1])/2:r[1]):dep*100;
+  const depth=Math.round(base+sn.slice(ti+1,d+1).reduce((s,v)=>s+v,0));
+  const fresh=Math.round(sn.slice(Math.max(0,d-3),d+1).reduce((s,v)=>s+v,0));
+  let s=cl(depth/100,0,1)*50+cl(fresh/30,0,1)*20+cl(sh[d]/8,0,1)*15+cl(10-Math.max(0,tx[d]-2)*3,0,10)+cl(5-Math.max(0,wi[d]-25)/5,0,5)-rn[d]*8;
+  if(depth<10)s=Math.min(s,19);else if(depth<25)s=Math.min(s,49);
+  const closed=!!(r&&r[2]===0),frac=r&&r[2]!=null&&r[3]?r[2]/r[3]:null;
+  if(frac!=null&&frac<.25)s=Math.min(s,49);
+  if(closed)s=0;
+  return{score:cl(s,0,100),depth,fresh,sun:sh[d],tmax:tx[d],tmin:tn[d],wind:wi[d],wc:wc[d],src:hasRep?"Pistenbericht":"Modell",closed,lifts:r&&r[2]!=null?(r[3]?`${r[2]}/${r[3]}`:String(r[2])):null};
+}
+function range(i,d){
+  const j=M.t.indexOf(W.t[d]);if(j<0)return null;
+  const sums=M.m[i].map(ser=>{const v=ser.slice(1,j+1);return v.some(x=>x==null)?null:v.reduce((s,x)=>s+x,0)}).filter(x=>x!=null);
+  if(!sums.length||j<1)return null;return[Math.round(Math.min(...sums)),Math.round(Math.max(...sums)),sums.length];
+}
+function scoreFor(i){
+  if(st.mode==="day"){const r=dayScore(i,st.day);return{...r,score:Math.round(r.score),wx:WC(r.wc),rng:range(i,st.day)}}
+  const a=dayScore(i,sa),b=dayScore(i,su);
+  return{score:Math.round((a.score+b.score)/2),depth:b.depth,fresh:Math.max(a.fresh,b.fresh),sun:(a.sun+b.sun)/2,tmax:Math.max(a.tmax,b.tmax),tmin:Math.min(a.tmin,b.tmin),wind:Math.max(a.wind,b.wind),wx:`Sa ${WC(a.wc)}, So ${WC(b.wc)}`,src:b.src,closed:b.closed,lifts:b.lifts,rng:range(i,su)};
+}
+let st={mode:"we",day:ti,from:0,me:null,rad:9999,cty:new Set(Object.keys(LAND)),sort:"score",dir:-1};
+try{const s=JSON.parse(localStorage.getItem("skiradar2")||"{}");if(s.from!=null)st.from=s.from;if(s.rad)st.rad=s.rad;if(s.cty)st.cty=new Set(s.cty);if(s.mode)st.mode=s.mode}catch(e){}
+const save=()=>{try{localStorage.setItem("skiradar2",JSON.stringify({from:st.from,rad:st.rad,cty:[...st.cty],mode:st.mode}))}catch(e){}};
+$("#from").innerHTML=CITIES.map((c,i)=>`<option value="${i}">${esc(c[0])}</option>`).join("")+`<option value="-1" disabled>Mein Standort</option>`;
+$("#from").value=st.from;$("#rad").value=st.rad;
+const origin=()=>st.me?{name:"meinem Standort",q:`${st.me[0]},${st.me[1]}`,lat:st.me[0],lon:st.me[1]}:{name:CITIES[st.from][0],q:CITIES[st.from][0],lat:CITIES[st.from][1],lon:CITIES[st.from][2]};
+const route=a=>`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin().q)}&destination=${a.lat},${a.lon}&travelmode=driving`;
+$("#legend").innerHTML=BANDS.map(b=>`<span><i class="sw" style="background:${b[3]}"></i><b>${b[0]===70?"70 bis 100":b[0]===50?"50 bis 69":b[0]===20?"20 bis 49":"0 bis 19"}: ${b[1]}</b>, ${b[2].toLowerCase()}</span>`).join("");
+$("#days").innerHTML=W.t.map((d,i)=>i<ti?"":`<button data-d="${i}" aria-pressed="false">${i===ti?"Heute":wd(d)}<small>${pd(d).getDate()}.${pd(d).getMonth()+1}.</small></button>`).join("");
+
+/* Karte */
+let map=null,markers=null,meLayer=null,satOk=false;
+if(window.L){
+  map=L.map("map",{zoomControl:true,attributionControl:true,scrollWheelZoom:false}).fitBounds(AREAS.map(a=>[a.lat,a.lon]),{padding:[30,30]});
+  const sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:17,attribution:"Bilder © Esri, Maxar, Earthstar Geographics"}).addTo(map);
+  const lbl=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:17}).addTo(map);
+  let errs=0;
+  sat.on("tileload",()=>{satOk=true});
+  sat.on("tileerror",()=>{if(++errs===4&&!satOk)fallback()});
+  setTimeout(()=>{if(!satOk)fallback()},6000);
+  let fb=false;
+  function fallback(){
+    if(fb||satOk)return;fb=true;map.removeLayer(sat);map.removeLayer(lbl);
+    L.geoJSON(GEO,{style:f=>({color:"#4f7596",weight:1.2,fillColor:LAND[{Germany:"DE",Austria:"AT",Switzerland:"CH",Italy:"IT"}[f.properties.n]]?"#1d3d5a":"#142c43",fillOpacity:1}),interactive:false}).addTo(map);
+    map.getContainer().style.background="#0a1b2b";
+    $("#mapnote").textContent="Hier im Vorschaufenster sind externe Kartenbilder gesperrt, deshalb siehst du die vereinfachte Karte. Auf der eigenen Webseite erscheint automatisch das Satellitenbild.";
+  }
+  markers=L.layerGroup().addTo(map);
+} else {$("#map").innerHTML='<div class="empty">Die Karte konnte nicht geladen werden.</div>'}
+function drawMap(top,rest){
+  if(!map)return;markers.clearLayers();
+  for(const a of rest)L.marker([a.lat,a.lon],{icon:L.divIcon({className:"",html:`<div class="dot" style="background:${band(a.score)[3]}"></div>`,iconSize:[14,14]}),keyboard:false}).bindPopup(pop(a)).addTo(markers);
+  top.forEach((a,k)=>{a.m=L.marker([a.lat,a.lon],{icon:L.divIcon({className:"",html:`<div class="pin" style="background:${band(a.score)[3]}">${k+1}</div>`,iconSize:[34,34]}),zIndexOffset:1000-k,title:a.name}).bindPopup(pop(a)).addTo(markers)});
+  if(meLayer)map.removeLayer(meLayer);
+  const o=origin();meLayer=L.marker([o.lat,o.lon],{icon:L.divIcon({className:"",html:'<div class="me"></div>',iconSize:[18,18]}),title:"Start"}).bindPopup(st.me?"Dein Standort":"Start: "+esc(o.name)).addTo(map);
+}
+const pop=a=>`<b style="font:700 18px 'Barlow Condensed'">${esc(a.name)}</b><br><span class="pill" style="background:${band(a.score)[3]}">${a.score}</span> ${band(a.score)[1]}<br>${a.depth} cm Schnee · ${a.dist} km<br><a href="${esc(a.shop)}" target="_blank" rel="noopener">Skipass</a> · <a href="${route(a)}" target="_blank" rel="noopener">Route</a>`;
+
+const hotelUrl=(a,ci,co,n)=>`https://www.booking.com/searchresults.de.html?ss=${encodeURIComponent(a.town)}&checkin=${ci}&checkout=${co}&group_adults=${n}&no_rooms=1`;
+const foodUrl=a=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Skihütte Restaurant "+a.town)}`;
+let cur=[];
+let render=function(){
+  const o=origin();
+  const list=AREAS.map((a,i)=>({...a,i,...scoreFor(i),dist:Math.round(hav(o.lat,o.lon,a.lat,a.lon))})).filter(a=>st.cty.has(a.c)&&a.dist<=st.rad);
+  const top=[...list].filter(a=>!a.closed).sort((a,b)=>b.score-a.score||b.depth-a.depth).slice(0,10);
+  cur=top;
+  const when=st.mode==="we"?`${fmt(W.t[sa])} und ${fmt(W.t[su])}`:(st.day===ti?"heute, ":wd(W.t[st.day])+", ")+fmt(W.t[st.day]);
+  $("#wkh").textContent=`Top 10 für ${when}`;
+  $("#allh").textContent=`Alle Gebiete, ${when}`;
+  $("#board").innerHTML=top.length?top.map((a,k)=>{const b=band(a.score);return`<article class="card" data-k="${k}" tabindex="0"><div class="top"><div class="rk">${k+1}</div><div><div class="nm">${esc(a.name)}</div><div class="rg">${esc(a.region)}, ${LAND[a.c]} · ${a.dist} km</div></div><div class="sc" style="background:${b[3]}">${a.score}<small>Punkte</small></div></div><div class="verdict" style="color:${b[3]}">${b[1]}: ${b[2]}</div><div class="facts"><div><b>${a.depth} cm</b><span>Schnee (${a.src})</span></div><div><b>${a.rng?(a.rng[0]===a.rng[1]?a.rng[0]:a.rng[0]+"–"+a.rng[1])+" cm":a.fresh+" cm"}</b><span>${a.rng?"Neuschnee-Prognose":"Neuschnee"}</span></div><div><b>${a.lifts?esc(a.lifts):a.sun.toFixed(1)+" h"}</b><span>${a.lifts?"Lifte offen":"Sonne"}</span></div></div><div class="wx">${esc(a.wx)}, ${a.sun.toFixed(1)} h Sonne, ${Math.round(a.tmin)} bis ${Math.round(a.tmax)} °C, Wind bis ${Math.round(a.wind)} km/h · ${a.valley}–${a.top} m · Tageskarte ca. ${a.price} ${a.cur}</div><div class="acts"><a class="btn pri" href="${esc(a.shop)}" target="_blank" rel="noopener">Skipass kaufen</a><a class="btn" href="${route(a)}" target="_blank" rel="noopener">Route ab ${esc(o.name)}</a><a class="btn" href="${hotelUrl(a,W.t[st.mode==="we"?sa:st.day],W.t[(st.mode==="we"?sa:st.day)+1]||W.t[st.mode==="we"?su:st.day],2)}" target="_blank" rel="noopener">Hotels</a><a class="btn" href="${foodUrl(a)}" target="_blank" rel="noopener">Essen</a></div></article>`}).join(""):`<div class="empty">Keine Gebiete in dieser Auswahl. Vergrößere die Entfernung oder wähle mehr Länder.</div>`;
+  const ids=new Set(top.map(a=>a.i));
+  drawMap(top,list.filter(a=>!ids.has(a.i)));
+  const k=st.sort,d=st.dir;
+  const rows=[...list].sort((a,b)=>(typeof a[k]==="string"?a[k].localeCompare(b[k]):a[k]-b[k])*d);
+  $("#all tbody").innerHTML=rows.map(a=>`<tr><td><a href="${esc(a.shop)}" target="_blank" rel="noopener">${esc(a.name)}</a></td><td>${a.c}</td><td class="n">${a.closed?'<span class="pill" style="background:#5d7286">zu</span>':`<span class="pill" style="background:${band(a.score)[3]}">${a.score}</span>`}</td><td class="n">${a.depth} cm<br><small style="color:var(--mut)">${a.src}</small></td><td class="n">${a.fresh} cm</td><td class="n">${a.sun.toFixed(1)} h</td><td class="n">${Math.round(a.tmax)} °C</td><td class="n"><a href="${route(a)}" target="_blank" rel="noopener">${a.dist} km</a></td><td class="n">ca. ${a.price} ${a.cur}</td></tr>`).join("")||`<tr><td colspan="9">Keine Gebiete in dieser Auswahl.</td></tr>`;
+  document.querySelectorAll("#all th").forEach(th=>{if(th.dataset.k===k)th.setAttribute("aria-sort",d<0?"descending":"ascending");else th.removeAttribute("aria-sort")});
+  $("#cty").innerHTML=Object.keys(LAND).map(x=>`<button class="chip" data-c="${x}" aria-pressed="${st.cty.has(x)}" title="${LAND[x]}">${x}</button>`).join("");
+  document.querySelectorAll("#mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===st.mode));
+  $("#days").hidden=st.mode!=="day";
+  document.querySelectorAll("#days button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.d===st.day));
+  $("#from").value=st.me?"-1":st.from;
+  save();
+}
+const ts=W.ts.split("T");
+$("#stamp").textContent=`Wetterdaten vom ${fmt(ts[0])}, ${ts[1]} Uhr`;
+$("#mode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.mode=b.dataset.m;render()});
+$("#days").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.day=+b.dataset.d;render()});
+$("#from").addEventListener("change",e=>{if(+e.target.value>=0){st.from=+e.target.value;st.me=null}render();if(map)map.fitBounds(AREAS.map(a=>[a.lat,a.lon]).concat([[origin().lat,origin().lon]]),{padding:[30,30]})});
+$("#rad").addEventListener("change",e=>{st.rad=+e.target.value;render()});
+$("#cty").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const x=b.dataset.c;st.cty.has(x)?st.cty.delete(x):st.cty.add(x);render()});
+$("#all thead").addEventListener("click",e=>{const th=e.target.closest("th");if(!th)return;const k=th.dataset.k;st.dir=st.sort===k?-st.dir:(["name","c","dist","price"].includes(k)?1:-1);st.sort=k;render()});
+const focusCard=el=>{const a=cur[+el.dataset.k];if(a&&map&&a.m){map.setView([a.lat,a.lon],9);a.m.openPopup();$("#map").scrollIntoView({behavior:"smooth",block:"center"})}};
+$("#board").addEventListener("click",e=>{if(e.target.closest("a"))return;const c=e.target.closest(".card");if(c)focusCard(c)});
+$("#board").addEventListener("keydown",e=>{const c=e.target.closest(".card");if(c&&(e.key==="Enter"||e.key===" ")&&e.target===c){e.preventDefault();focusCard(c)}});
+$("#geo").addEventListener("click",()=>{
+  const m=$("#msg");
+  if(!navigator.geolocation){m.textContent="Dein Browser gibt keinen Standort heraus. Wähle einen Startort aus der Liste.";return}
+  m.textContent="Standort wird ermittelt…";
+  navigator.geolocation.getCurrentPosition(p=>{st.me=[+p.coords.latitude.toFixed(4),+p.coords.longitude.toFixed(4)];m.textContent="Dein Standort ist gesetzt. Entfernungen und Routen gehen jetzt von dort aus.";render();if(map)map.setView(st.me,7)},
+    ()=>{m.textContent="Standort nicht verfügbar. In dieser Vorschau ist die Ortung gesperrt, auf der eigenen Webseite klappt es. Bis dahin bitte einen Startort aus der Liste wählen."},{timeout:10000});
+});
+const iso=dt=>`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;
+const addD=(d,n)=>{const x=pd(d);x.setDate(x.getDate()+n);return iso(x)};
+const TOLL={DE:0,AT:12,CH:43,IT:35};
+const CATS=[["Budget",60],["Mittel",105],["Komfort",180]];
+const eur=v=>Math.round(v).toLocaleString("de-DE")+" €";
+function kits(){
+  const B=Math.max(50,+$("#budget").value||0),P=+$("#pers").value,D=$("#dur").value,o=origin();
+  const fri=sa-1;
+  const cfg=D==="2"?{full:[sa,su],half:[],n:1,ci:W.t[sa]}:D==="2.5"?{full:[sa,su],half:[fri],n:2,ci:W.t[fri]}:{full:[fri,sa,su],half:[],n:3,ci:addD(W.t[fri],-1)};
+  const co=W.t[su],days=cfg.full.length+cfg.half.length*.5;
+  const out=[];
+  AREAS.forEach((a,i)=>{
+    if(!st.cty.has(a.c))return;
+    const ds=[...cfg.full,...cfg.half].map(d=>dayScore(i,d));if(ds[0].closed)return;
+    const w=[...cfg.full.map(()=>1),...cfg.half.map(()=>.5)];
+    const score=Math.round(ds.reduce((s,x,k)=>s+x.score*w[k],0)/w.reduce((s,x)=>s+x,0));
+    const dist=hav(o.lat,o.lon,a.lat,a.lon);if(dist>st.rad)return;
+    const pass=a.price*EUR[a.cur]*(cfg.full.length+.75*cfg.half.length);
+    const food=40*Math.sqrt(a.hf)*days;
+    const car=(dist*1.3*2*.25+TOLL[a.c])/P;
+    for(const[cat,base]of CATS){
+      const hotel=base*a.hf*cfg.n,total=pass+hotel+food+car;
+      if(total<=B&&total>=B*.55)out.push({a,i,cat,score,pass,hotel,food,car,total,dist:Math.round(dist)});
+    }
+  });
+  out.sort((x,y)=>y.score-x.score||Math.abs(B-x.total)-Math.abs(B-y.total));
+  const seen=new Set(),pick=[];
+  for(const k of out){if(pick.length>=9)break;if(seen.has(k.a.name+k.cat))continue;if(pick.filter(p=>p.a.name===k.a.name).length>=2)continue;seen.add(k.a.name+k.cat);pick.push(k)}
+  $("#kith").textContent=`Wochenend-Kits für ${fmt(cfg.ci)} bis ${fmt(co)}`;
+  $("#kitlist").innerHTML=pick.length?pick.map(k=>{const b=band(k.score);return`<article class="kit"><div class="top"><div><div class="nm">${esc(k.a.name)}</div><div class="rg">${esc(k.a.region)} · ${k.dist} km ab ${esc(o.name)}</div></div><div class="sc" style="background:${b[3]}">${k.score}<small>Punkte</small></div></div><div><span class="tag">Hotel ${k.cat}</span>${k.total<B*.75?'<span class="tag">Spartipp</span>':""}${k.cat==="Komfort"?'<span class="tag">Gönn dir</span>':""}</div><div class="sum">ca. ${eur(k.total)} <small>pro Person, ${P>1?"bei "+P+" Personen":"allein"}</small></div><ul><li><span>Skipass, ${String(days).replace(".",",")} Tage</span><span>${eur(k.pass)}</span></li><li><span>Hotel, ${cfg.n} ${cfg.n>1?"Nächte":"Nacht"}</span><span>${eur(k.hotel)}</span></li><li><span>Essen am Berg</span><span>${eur(k.food)}</span></li><li><span>Anfahrt und Vignette</span><span>${eur(k.car)}</span></li></ul><div class="acts"><a class="btn pri" href="${hotelUrl(k.a,cfg.ci,co,P)}" target="_blank" rel="noopener">Hotel suchen</a><a class="btn" href="${esc(k.a.shop)}" target="_blank" rel="noopener">Skipass</a><a class="btn" href="${route(k.a)}" target="_blank" rel="noopener">Route</a><a class="btn" href="${foodUrl(k.a)}" target="_blank" rel="noopener">Essen</a></div></article>`}).join(""):`<div class="empty">Für ${eur(B)} pro Person gibt es in deiner Auswahl kein passendes Kit. Erhöhe das Budget, wähle weniger Tage oder mehr Länder.</div>`;
+  try{localStorage.setItem("skiradar-kit",JSON.stringify({b:$("#budget").value,p:$("#pers").value,d:$("#dur").value}))}catch(e){}
+}
+try{const k=JSON.parse(localStorage.getItem("skiradar-kit")||"{}");if(k.b)$("#budget").value=k.b;if(k.p)$("#pers").value=k.p;if(k.d)$("#dur").value=k.d}catch(e){}
+["budget","pers","dur"].forEach(id=>$("#"+id).addEventListener(id==="budget"?"input":"change",kits));
+const render0=render;render=function(){render0();kits()};
+render();
+}
+</script>
+</body>
+</html>
