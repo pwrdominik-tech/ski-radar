@@ -426,7 +426,8 @@ try{fahrten()}catch(e){$("#flist").innerHTML='<div class="empty">Die Skiausfahrt
 render();
 const secs=document.querySelectorAll(".sheet section");
 if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}},{threshold:.08});secs.forEach(x=>io.observe(x))}else secs.forEach(x=>x.classList.add("in"));
-document.querySelector(".nav").addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(!a)return;const t=document.querySelector(a.getAttribute("href"));if(!t)return;e.preventDefault();const sec=t.closest("section");if(sec)sec.classList.add("in");t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});history.replaceState(null,"",a.getAttribute("href"))});
+document.querySelector(".nav").addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(!a)return;const t=document.querySelector(a.getAttribute("href"));if(!t)return;e.preventDefault();const sec=t.closest("section");if(sec)sec.classList.add("in");const y0=scrollY,y1=t.getBoundingClientRect().top+scrollY-16,dur=Math.min(1100,450+Math.abs(y1-y0)/4);
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){scrollTo(0,y1)}else{const st0=performance.now();document.documentElement.style.scrollBehavior="auto";const step=now=>{const k=Math.min(1,(now-st0)/dur),e=k<.5?4*k*k*k:1-(-2*k+2)**3/2;scrollTo(0,y0+(y1-y0)*e);if(k<1)requestAnimationFrame(step);else document.documentElement.style.scrollBehavior=""};requestAnimationFrame(step)}history.replaceState(null,"",a.getAttribute("href"))});
 }
 </script>
 </body>
