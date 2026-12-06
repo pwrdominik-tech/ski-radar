@@ -1,0 +1,17 @@
+name: Hintergrundbild holen
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  bild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSfL -o img/bg-2400.jpg "https://images.unsplash.com/photo-1574610758891-5b809b6e6e2e?w=2400&q=70&fm=jpg&fit=max"
+          curl -sSfL -o img/bg-1200.jpg "https://images.unsplash.com/photo-1574610758891-5b809b6e6e2e?w=1200&q=70&fm=jpg&fit=max"
+          ls -la img
+          git config user.name "ski-radar-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add img/bg-2400.jpg img/bg-1200.jpg
+          git commit -m "Hintergrundbild (Unsplash, Haseeb Jamil)" && git push
