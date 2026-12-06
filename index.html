@@ -763,6 +763,15 @@ input[type=number]{font:600 18px Barlow,sans-serif;min-height:44px;width:140px;p
 .kit li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line)}
 .kit li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:8px;background:var(--panel2);color:var(--ice);margin-right:6px}
+header.band{background:linear-gradient(180deg,rgba(7,21,33,.62) 0,rgba(7,21,33,.25) 38%,rgba(7,21,33,.7) 72%,var(--bg) 100%),url(img/hero-2000.jpg) center 55%/cover no-repeat;padding-top:clamp(40px,7vw,96px)}
+header.band .sub{color:#dbe7f0;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+header.band h1{text-shadow:0 2px 18px rgba(0,0,0,.45);font-size:clamp(44px,7vw,76px)}
+@media(max-width:900px){header.band{background-image:linear-gradient(180deg,rgba(7,21,33,.62) 0,rgba(7,21,33,.3) 35%,rgba(7,21,33,.78) 65%,var(--bg) 100%),url(img/hero-1000.jpg)}}
+.photos{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}
+.photos figure{margin:0;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;background:var(--panel)}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.photos figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;background:linear-gradient(transparent,rgba(7,21,33,.85));font:600 16px Barlow,sans-serif}
+@media(max-width:700px){.photos{grid-template-columns:minmax(0,1fr)}}
 footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(8em + 14px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.facts b{font-size:18px}}
 @media(prefers-reduced-motion:no-preference){.card{animation:up .4s ease-out both}@keyframes up{from{transform:translateY(8px);opacity:0}}}
@@ -807,6 +816,13 @@ footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
   <p class="note">Alle Preise sind Schätzungen pro Person: Skipass laut Preisliste, Hotel als Richtwert pro Nacht im Doppelzimmer mit Frühstück (Budget, Mittel, Komfort, je nach Preisniveau des Orts), Essen am Berg ca. 40 € pro Tag, Anfahrt mit dem Auto inkl. Vignette, geteilt durch die Personen. Echte Hotelpreise siehst du über „Hotel suchen“ mit deinen Daten.</p>
 </div></section>
 
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="photos">
+    <figure><img src="img/piste.jpg" alt="Sonnige Piste mit Skifahrern vor verschneiten Gipfeln" loading="lazy" width="1100" height="1364"><figcaption>Bluebird-Tag: blauer Himmel, frisch präparierte Piste</figcaption></figure>
+    <figure><img src="img/wartherhorn.jpg" alt="Bergstation Wartherhorn Express auf 2046 Metern vor felsigem Gipfel" loading="lazy" width="1100" height="953"><figcaption>Wartherhorn Express, 2046 m</figcaption></figure>
+  </div>
+</div></section>
+
 <section class="band" style="padding-top:0" id="alle"><div class="wrap">
   <h2 style="margin-bottom:16px" id="allh">Alle Gebiete</h2>
   <div class="tbl"><table class="stack" id="all"><thead><tr><th data-k="name">Skigebiet</th><th data-k="c">Land</th><th class="n" data-k="score" aria-sort="descending">Wertung</th><th class="n" data-k="depth">Schnee</th><th class="n" data-k="fresh">Neuschnee</th><th class="n" data-k="sun">Sonne</th><th class="n" data-k="tmax">Max. °C</th><th class="n" data-k="dist">Entfernung</th><th class="n" data-k="price">Tageskarte</th></tr></thead><tbody></tbody></table></div>
@@ -827,7 +843,7 @@ footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
   </div>
   <p class="note">Am Wochenende zählt der Schnitt aus Samstag und Sonntag. Fehlt ein Pistenbericht, wird die Modell-Schneehöhe ohne Kunstschnee genutzt, auf den Pisten liegt dann oft mehr. Preise sind ca. Werte für eine Erwachsenen-Tageskarte der Saison 2025/26, viele Gebiete haben dynamische Preise. Bitte vor der Fahrt prüfen, ob das Gebiet geöffnet hat.</p>
 </div></section>
-<footer class="band"><div class="wrap">Ski-Radar, Version 2. Satellitenbild: Esri World Imagery. Grenzen: Natural Earth.</div></footer>
+<footer class="band"><div class="wrap">Ski-Radar. Fotos: eigene Aufnahmen. Satellitenbild: Esri World Imagery. Grenzen: Natural Earth.</div></footer>
 
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
