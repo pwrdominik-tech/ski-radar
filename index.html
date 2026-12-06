@@ -807,6 +807,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
 .tscore{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
 .tscore .pill{font-size:15px}
 @media(max-width:700px){.trip{grid-template-columns:64px minmax(0,1fr)}.tside{grid-column:1/-1;grid-template-columns:auto auto auto;justify-content:space-between;align-items:center;text-align:left}.tdate b{font-size:28px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}
+.sheet section{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.sheet section.in{opacity:1;transform:none}}
 footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(8em + 14px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.facts b{font-size:18px}}
 @media(prefers-reduced-motion:no-preference){.card{animation:up .4s ease-out both}@keyframes up{from{transform:translateY(8px);opacity:0}}}
@@ -1099,6 +1101,9 @@ try{const k=JSON.parse(localStorage.getItem("skiradar-kit")||"{}");if(k.b)$("#bu
 const render0=render;render=function(){render0();kits()};
 try{fahrten()}catch(e){$("#flist").innerHTML='<div class="empty">Die Skiausfahrten konnten nicht geladen werden.</div>'}
 render();
+const secs=document.querySelectorAll(".sheet section");
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}},{threshold:.08});secs.forEach(x=>io.observe(x))}else secs.forEach(x=>x.classList.add("in"));
+document.querySelector(".nav").addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(!a)return;const t=document.querySelector(a.getAttribute("href"));if(!t)return;e.preventDefault();const sec=t.closest("section");if(sec)sec.classList.add("in");t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});history.replaceState(null,"",a.getAttribute("href"))});
 }
 </script>
 </body>
