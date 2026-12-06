@@ -1,0 +1,10 @@
+body{margin:0;background:#f6f8fb;color:#14263a;font:17px/1.65 Barlow,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,64px) 20px 64px}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.1}
+h1{font-size:clamp(36px,5vw,48px);margin:0 0 8px}
+h2{font-size:24px;margin:36px 0 8px}
+h3{font-size:18px;margin:22px 0 4px}
+a{color:#0d5fa6}
+.back{display:inline-block;margin-bottom:24px;font-weight:600;text-decoration:none}
+.box{background:#fff;border:1px solid #e3e9ef;border-radius:14px;padding:16px 20px}
+.mut{color:#5b6b7c;font-size:15px}
