@@ -767,11 +767,11 @@ header.band{background:linear-gradient(180deg,rgba(7,21,33,.5) 0,rgba(7,21,33,.0
 header.band .sub{color:#dbe7f0;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 header.band h1{text-shadow:0 2px 18px rgba(0,0,0,.45);font-size:clamp(44px,7vw,76px)}
 @media(max-width:900px){header.band{background-image:linear-gradient(180deg,rgba(7,21,33,.5) 0,rgba(7,21,33,.1) 35%,rgba(7,21,33,.65) 70%,var(--bg) 100%),url(img/hero-1000.jpg)}}
-.photos{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .photos figure{margin:0;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);height:clamp(260px,34vw,440px);background:var(--panel)}
 .photos img{width:100%;height:100%;object-fit:cover;display:block}
 .photos figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;background:linear-gradient(transparent,rgba(7,21,33,.85));font:600 16px Barlow,sans-serif}
-@media(max-width:700px){.photos{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.photos{grid-template-columns:repeat(2,minmax(0,1fr))}.photos figure:first-child{grid-column:1/-1}}@media(max-width:560px){.photos{grid-template-columns:minmax(0,1fr)}}
 footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(8em + 14px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.facts b{font-size:18px}}
 @media(prefers-reduced-motion:no-preference){.card{animation:up .4s ease-out both}@keyframes up{from{transform:translateY(8px);opacity:0}}}
@@ -818,6 +818,7 @@ footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 
 <section class="band" style="padding-top:0"><div class="wrap">
   <div class="photos">
+    <figure><img src="img/sonne.jpg" alt="Sonne mit Lichtreflex über einem verschneiten Gipfel" loading="lazy" width="1100" height="643"><figcaption>Sonne über dem Gipfel</figcaption></figure>
     <figure><img src="img/piste.jpg" alt="Sonnige Piste mit Skifahrern vor verschneiten Gipfeln" loading="lazy" width="1100" height="1364"><figcaption>Bluebird-Tag: blauer Himmel, frisch präparierte Piste</figcaption></figure>
     <figure><img src="img/wartherhorn.jpg" alt="Bergstation Wartherhorn Express auf 2046 Metern vor felsigem Gipfel" loading="lazy" width="1100" height="953"><figcaption>Wartherhorn Express, 2046 m</figcaption></figure>
   </div>
