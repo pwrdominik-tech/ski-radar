@@ -255,7 +255,7 @@ let map=null,markers=null,meLayer=null,satOk=false;
 if(window.L){
   const HOME=[[45.43,6.4],[49.15,14.6]]; /* oben Heilbronn, unten Verona */
   const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-  map=L.map("map",{zoomControl:true,attributionControl:true,scrollWheelZoom:false,minZoom:2,worldCopyJump:true});
+  map=L.map("map",{zoomControl:true,attributionControl:true,scrollWheelZoom:false,minZoom:2,worldCopyJump:true,zoomSnap:0.25});
   if(calm)map.fitBounds(HOME);else{map.setView([35,10],2);setTimeout(()=>map.flyToBounds(HOME,{duration:4.5,easeLinearity:.15}),1400)}
   const sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:17,attribution:"Bilder © Esri, Maxar, Earthstar Geographics"}).addTo(map);
   const lbl=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:17}).addTo(map);
