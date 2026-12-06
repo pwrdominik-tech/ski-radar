@@ -115,6 +115,38 @@ header.band h1{text-shadow:0 2px 18px rgba(0,0,0,.45);font-size:clamp(44px,7vw,7
 @media(max-width:900px){.photos{grid-template-columns:repeat(2,minmax(0,1fr))}.photos figure:first-child{grid-column:1/-1}}@media(max-width:560px){.photos{grid-template-columns:minmax(0,1fr)}}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,21,33,.35),rgba(7,21,33,.6)),url(img/bg-2400.jpg) center 70%/cover no-repeat}
 @media(max-width:900px){body::before{background-image:linear-gradient(180deg,rgba(7,21,33,.35),rgba(7,21,33,.6)),url(img/bg-1200.jpg)}}
+.nav a.hot{background:#ff6b3d;border-color:#ff6b3d;color:#fff}
+.sheet{--bg2:#f2f5f8;--panel:#fff;--panel2:#eaf2fb;--ink:#14263a;--mut:#5b6b7c;--ice:#0d5fa6;--line:#e3e9ef;--b0:#ef5b4c;--b1:#f6a23c;--b2:#c9d93b;--b3:#3cc27a;color-scheme:light;
+  background:#f6f8fb;color:var(--ink);border-radius:28px 28px 0 0;margin-top:8px;box-shadow:0 -10px 40px rgba(0,0,0,.25);position:relative}
+.sheet .band:first-child{padding-top:clamp(32px,4vw,52px)}
+.sheet .card,.sheet .kit,.sheet .tbl,.sheet .meth div,.sheet .kitctl{border-color:var(--line);box-shadow:0 1px 2px rgba(20,38,58,.05),0 6px 20px rgba(20,38,58,.06)}
+.sheet .card:hover{border-color:#c9d6e3;box-shadow:0 2px 4px rgba(20,38,58,.06),0 12px 28px rgba(20,38,58,.1)}
+.sheet .facts div{background:var(--bg2)}
+.sheet .btn{background:#fff;color:var(--ink);border-color:#d5dee7}
+.sheet .btn:hover{background:#f1f5f9}
+.sheet .btn.pri{background:#0d5fa6;border-color:#0d5fa6;color:#fff}
+.sheet .btn.pri:hover{background:#0a4f8c}
+.sheet .verdict{color:var(--ink);font-weight:400}.sheet .verdict .sw{width:10px;height:10px;margin-right:6px}
+.sheet .sc,.sheet .pill{color:#10263a}
+.sheet .tag{background:#eaf2fb;color:#0d5fa6}
+.sheet input[type=number],.sheet select{background:#fff;color:var(--ink);border-color:#d5dee7}
+.sheet a{color:#0d5fa6}
+.sheet .photos figcaption{color:#fff}
+.sheet footer{border-top:1px solid var(--line)}
+.lead{color:var(--mut);margin:4px 0 16px;max-width:70ch}
+.wkhd{font:700 20px "Barlow Condensed",sans-serif;margin:22px 0 10px;color:var(--ink)}
+.trip{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(20,38,58,.05),0 6px 20px rgba(20,38,58,.06)}
+.tdate{text-align:center;border-radius:12px;background:#eaf2fb;color:#0d5fa6;padding:8px 4px;line-height:1.1}
+.tdate b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif}
+.tdate span{font-size:13px;font-weight:600;text-transform:none}
+.tinfo .nm{margin-bottom:2px}
+.tinfo p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+.tside{display:grid;justify-items:end;gap:8px;text-align:right}
+.tprice{font:700 28px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.tprice small{display:block;font:500 12px Barlow,sans-serif;color:var(--mut)}
+.tscore{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.tscore .pill{font-size:15px}
+@media(max-width:700px){.trip{grid-template-columns:64px minmax(0,1fr)}.tside{grid-column:1/-1;grid-template-columns:auto auto auto;justify-content:space-between;align-items:center;text-align:left}.tdate b{font-size:28px}}
 footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(8em + 14px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.facts b{font-size:18px}}
 @media(prefers-reduced-motion:no-preference){.card{animation:up .4s ease-out both}@keyframes up{from{transform:translateY(8px);opacity:0}}}
@@ -133,7 +165,7 @@ footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
     <div class="grp"><span>Länder</span><div class="chips" id="cty"></div></div>
   </div>
   <div class="days" id="days" hidden></div>
-  <nav class="nav"><a href="#top10">Top 10</a><a href="#kits">Wochenend-Kits</a><a href="#alle">Alle Gebiete</a><a href="#quellen">Quellen und Methode</a></nav>
+  <nav class="nav"><a href="#top10">Top 10</a><a href="#fahrten" class="hot">Skiausfahrten</a><a href="#kits">Wochenend-Kits</a><a href="#alle">Alle Gebiete</a><a href="#quellen">Quellen und Methode</a></nav>
   <div class="msg" id="msg" role="status"></div>
 </div></header>
 
@@ -142,10 +174,18 @@ footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
   <p class="mapnote" id="mapnote">Tippe auf einen Marker oder eine Kachel, um das Gebiet auf der Karte zu sehen.</p>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
+<main class="sheet">
+<section class="band"><div class="wrap">
   <div class="wk" id="top10"><h2 id="wkh">Top 10</h2><p id="stamp"></p></div>
   <div class="legend" id="legend"></div>
   <div class="board" id="board"></div>
+</div></section>
+
+<section class="band" style="padding-top:0" id="fahrten"><div class="wrap">
+  <div class="wk"><h2>Skiausfahrten mit dem Bus</h2><p id="fstand"></p></div>
+  <p class="lead">Organisierte Fahrten mit Bus und Skipass, bewertet mit denselben Punkten wie die Skigebiete.</p>
+  <div id="flist"></div>
+  <p class="note">Angaben laut den Webseiten der Anbieter, ohne Gewähr. Preise gelten ab, pro Person. Gebucht wird direkt beim Anbieter.</p>
 </div></section>
 
 <section class="band" style="padding-top:0" id="kits"><div class="wrap">
@@ -188,6 +228,7 @@ footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
   <p class="note">Am Wochenende zählt der Schnitt aus Samstag und Sonntag. Fehlt ein Pistenbericht, wird die Modell-Schneehöhe ohne Kunstschnee genutzt, auf den Pisten liegt dann oft mehr. Preise sind ca. Werte für eine Erwachsenen-Tageskarte der Saison 2025/26, viele Gebiete haben dynamische Preise. Bitte vor der Fahrt prüfen, ob das Gebiet geöffnet hat.</p>
 </div></section>
 <footer class="band"><div class="wrap">Ski-Radar. Fotos: eigene Aufnahmen. Hintergrund: Foto von <a href="https://unsplash.com/photos/3s85IxVDyXE" target="_blank" rel="noopener">Haseeb Jamil auf Unsplash</a> (Unsplash-Lizenz). Satellitenbild: Esri World Imagery. Grenzen: Natural Earth.</div></footer>
+</main>
 
 <script>/*LEAFLETJS*/</script>
 <script>
@@ -256,7 +297,7 @@ if(window.L){
   const HOME=[[45.43,6.4],[49.15,14.6]]; /* oben Heilbronn, unten Verona */
   const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   map=L.map("map",{zoomControl:true,attributionControl:true,scrollWheelZoom:false,minZoom:2,worldCopyJump:true,zoomSnap:0.25});
-  if(calm)map.fitBounds(HOME);else{map.setView([35,10],2);setTimeout(()=>map.flyToBounds(HOME,{duration:4.5,easeLinearity:.15}),1400)}
+  if(calm)map.fitBounds(HOME);else{map.setView([35,10],2);setTimeout(()=>map.flyToBounds(HOME,{duration:2.6,easeLinearity:.25}),800)}
   const sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:17,attribution:"Bilder © Esri, Maxar, Earthstar Geographics"}).addTo(map);
   const lbl=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:17}).addTo(map);
   let errs=0;
@@ -292,7 +333,7 @@ let render=function(){
   const when=st.mode==="we"?`${fmt(W.t[sa])} und ${fmt(W.t[su])}`:(st.day===ti?"heute, ":wd(W.t[st.day])+", ")+fmt(W.t[st.day]);
   $("#wkh").textContent=`Top 10 für ${when}`;
   $("#allh").textContent=`Alle Gebiete, ${when}`;
-  $("#board").innerHTML=top.length?top.map((a,k)=>{const b=band(a.score);return`<article class="card" data-k="${k}" tabindex="0"><div class="top"><div class="rk">${k+1}</div><div><div class="nm">${esc(a.name)}</div><div class="rg">${esc(a.region)}, ${LAND[a.c]} · ${a.dist} km</div></div><div class="sc" style="background:${b[3]}">${a.score}<small>Punkte</small></div></div><div class="verdict" style="color:${b[3]}">${b[1]}: ${b[2]}</div><div class="facts"><div><b>${a.depth} cm</b><span>Schnee (${a.src})</span></div><div><b>${a.rng?(a.rng[0]===a.rng[1]?a.rng[0]:a.rng[0]+"–"+a.rng[1])+" cm":a.fresh+" cm"}</b><span>${a.rng?"Neuschnee-Prognose":"Neuschnee"}</span></div><div><b>${a.lifts?esc(a.lifts):a.sun.toFixed(1)+" h"}</b><span>${a.lifts?"Lifte offen":"Sonne"}</span></div></div><div class="wx">${esc(a.wx)}, ${a.sun.toFixed(1)} h Sonne, ${Math.round(a.tmin)} bis ${Math.round(a.tmax)} °C, Wind bis ${Math.round(a.wind)} km/h · ${a.valley}–${a.top} m · Tageskarte ca. ${a.price} ${a.cur}</div><div class="acts"><a class="btn pri" href="${esc(a.shop)}" target="_blank" rel="noopener">Skipass kaufen</a><a class="btn" href="${route(a)}" target="_blank" rel="noopener">Route ab ${esc(o.name)}</a><a class="btn" href="${hotelUrl(a,W.t[st.mode==="we"?sa:st.day],W.t[(st.mode==="we"?sa:st.day)+1]||W.t[st.mode==="we"?su:st.day],2)}" target="_blank" rel="noopener">Hotels</a><a class="btn" href="${foodUrl(a)}" target="_blank" rel="noopener">Essen</a></div></article>`}).join(""):`<div class="empty">Keine Gebiete in dieser Auswahl. Vergrößere die Entfernung oder wähle mehr Länder.</div>`;
+  $("#board").innerHTML=top.length?top.map((a,k)=>{const b=band(a.score);return`<article class="card" data-k="${k}" tabindex="0"><div class="top"><div class="rk">${k+1}</div><div><div class="nm">${esc(a.name)}</div><div class="rg">${esc(a.region)}, ${LAND[a.c]} · ${a.dist} km</div></div><div class="sc" style="background:${b[3]}">${a.score}<small>Punkte</small></div></div><div class="verdict"><i class="sw" style="background:${b[3]}"></i><b>${b[1]}</b> · ${b[2]}</div><div class="facts"><div><b>${a.depth} cm</b><span>Schnee (${a.src})</span></div><div><b>${a.rng?(a.rng[0]===a.rng[1]?a.rng[0]:a.rng[0]+"–"+a.rng[1])+" cm":a.fresh+" cm"}</b><span>${a.rng?"Neuschnee-Prognose":"Neuschnee"}</span></div><div><b>${a.lifts?esc(a.lifts):a.sun.toFixed(1)+" h"}</b><span>${a.lifts?"Lifte offen":"Sonne"}</span></div></div><div class="wx">${esc(a.wx)}, ${a.sun.toFixed(1)} h Sonne, ${Math.round(a.tmin)} bis ${Math.round(a.tmax)} °C, Wind bis ${Math.round(a.wind)} km/h · ${a.valley}–${a.top} m · Tageskarte ca. ${a.price} ${a.cur}</div><div class="acts"><a class="btn pri" href="${esc(a.shop)}" target="_blank" rel="noopener">Skipass kaufen</a><a class="btn" href="${route(a)}" target="_blank" rel="noopener">Route ab ${esc(o.name)}</a><a class="btn" href="${hotelUrl(a,W.t[st.mode==="we"?sa:st.day],W.t[(st.mode==="we"?sa:st.day)+1]||W.t[st.mode==="we"?su:st.day],2)}" target="_blank" rel="noopener">Hotels</a><a class="btn" href="${foodUrl(a)}" target="_blank" rel="noopener">Essen</a></div></article>`}).join(""):`<div class="empty">Keine Gebiete in dieser Auswahl. Vergrößere die Entfernung oder wähle mehr Länder.</div>`;
   const ids=new Set(top.map(a=>a.i));
   drawMap(top,list.filter(a=>!ids.has(a.i)));
   const k=st.sort,d=st.dir;
@@ -324,6 +365,27 @@ $("#geo").addEventListener("click",()=>{
   navigator.geolocation.getCurrentPosition(p=>{st.me=[+p.coords.latitude.toFixed(4),+p.coords.longitude.toFixed(4)];m.textContent="Dein Standort ist gesetzt. Entfernungen und Routen gehen jetzt von dort aus.";render();if(map)map.setView(st.me,7)},
     ()=>{m.textContent="Standort nicht verfügbar. In dieser Vorschau ist die Ortung gesperrt, auf der eigenen Webseite klappt es. Bis dahin bitte einen Startort aus der Liste wählen."},{timeout:10000});
 });
+const F=/*FAHRTEN*/;
+function fahrten(){
+  const MON=["Jan","Feb","März","April","Mai","Juni","Juli","Aug","Sep","Okt","Nov","Dez"];
+  const todayIso=W.ts.slice(0,10);
+  const nextSa=(()=>{const x=pd(todayIso);while(x.getDay()!==6)x.setDate(x.getDate()+1);return x})();
+  const nSa=`${nextSa.getFullYear()}-${String(nextSa.getMonth()+1).padStart(2,"0")}-${String(nextSa.getDate()).padStart(2,"0")}`;
+  const list=F.fahrten.filter(f=>f.bis>=todayIso).sort((a,b)=>a.von.localeCompare(b.von)||a.preis-b.preis);
+  const card=f=>{
+    const ai=AREAS.findIndex(a=>a.name===f.ziel);
+    const d0=W.t.indexOf(f.von),d1=W.t.indexOf(f.bis);
+    let sc=null;
+    if(ai>=0&&d0>=0&&d1>=0){const ds=[];for(let d=d0;d<=d1;d++)ds.push(dayScore(ai,d));sc=ds.some(x=>x.closed)?0:Math.round(ds.reduce((s,x)=>s+x.score,0)/ds.length)}
+    const dd=pd(f.von),b=sc==null?null:band(sc);
+    const days=f.von===f.bis?`${dd.toLocaleDateString("de-DE",{weekday:"long"})}`:`bis ${pd(f.bis).toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"numeric"})}`;
+    const a=ai>=0?AREAS[ai]:null;
+    return`<article class="trip"><div class="tdate"><b>${dd.getDate()}</b><span>${MON[dd.getMonth()]}</span></div><div class="tinfo"><div class="nm">${esc(f.titel)}</div><div class="rg">${esc(f.anbieter)} · ${esc(f.typ)} · ${esc(days)}</div><p>Inklusive: ${esc(f.inkl)}</p><p>Zustiege: ${esc(f.zustiege)}. ${esc(f.rueck)}.</p></div><div class="tside"><div class="tprice">ab ${f.preis.toLocaleString("de-DE",{minimumFractionDigits:f.preis%1?2:0,maximumFractionDigits:2})} €<small>pro Person</small></div><div class="tscore">${b?`<span class="pill" style="background:${b[3]}">${sc}</span>${b[1]}`:`<span class="pill" style="background:#dfe6ee">–</span>${a?"Prognose folgt":"noch keine Daten"}`}</div><a class="btn pri" href="${esc(f.url)}" target="_blank" rel="noopener">Zum Anbieter</a></div></article>`;
+  };
+  const nw=list.filter(f=>f.von<=addD(nSa,1)&&f.bis>=nSa),later=list.filter(f=>!nw.includes(f));
+  $("#fstand").textContent=`Stand ${fmt(F.stand)}`;
+  $("#flist").innerHTML=(nw.length?`<div class="wkhd">Nächstes Wochenende, ${fmt(nSa)}</div>`+nw.map(card).join(""):`<div class="empty">Fürs nächste Wochenende haben wir gerade keine Busfahrt gefunden.</div>`)+(later.length?`<div class="wkhd">Danach</div>`+later.slice(0,6).map(card).join(""):"");
+}
 const iso=dt=>`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;
 const addD=(d,n)=>{const x=pd(d);x.setDate(x.getDate()+n);return iso(x)};
 const TOLL={DE:0,AT:12,CH:43,IT:35};
@@ -359,6 +421,7 @@ function kits(){
 try{const k=JSON.parse(localStorage.getItem("skiradar-kit")||"{}");if(k.b)$("#budget").value=k.b;if(k.p)$("#pers").value=k.p;if(k.d)$("#dur").value=k.d}catch(e){}
 ["budget","pers","dur"].forEach(id=>$("#"+id).addEventListener(id==="budget"?"input":"change",kits));
 const render0=render;render=function(){render0();kits()};
+try{fahrten()}catch(e){$("#flist").innerHTML='<div class="empty">Die Skiausfahrten konnten nicht geladen werden.</div>'}
 render();
 }
 </script>

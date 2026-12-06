@@ -32,4 +32,6 @@ EXTRA = [
  ("Bruneck Kronplatz",1.05,[10,40,20,32]),
  ("Livigno",1.0,[22,35,21,37]),
  ("Breuil-Cervinia",1.1,None),
+ ("Schruns",1.05,None),
+ ("Jerzens",0.95,None),
 ]

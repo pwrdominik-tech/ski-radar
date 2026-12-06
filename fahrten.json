@@ -1,0 +1,11 @@
+{
+ "stand": "2026-12-06",
+ "fahrten": [
+  {"anbieter":"Intersport Räpple","titel":"Tagesfahrt Davos/Klosters","von":"2026-12-12","bis":"2026-12-12","ziel":"Davos Klosters","typ":"Tagesfahrt","preis":90,"inkl":"Bus und Tagesskipass","zustiege":"Leinfelden 4:30, Tübingen 5:00, Kirchheim/Teck 5:00","rueck":"Rückfahrt 16:00","url":"https://skiausfahrten.com/busreisen/davos-klosters-12-12-2026/"},
+  {"anbieter":"Schneebeben","titel":"Tagesskifahrt Silvretta Montafon","von":"2026-12-12","bis":"2026-12-12","ziel":"Silvretta Montafon","typ":"Tagesfahrt mit Party","preis":109.9,"inkl":"Bus, Tagesskipass, Goodie-Bag, Party (Live: Big Tim & Janssen)","zustiege":"Viele Abfahrtsorte, Auswahl bei der Buchung","rueck":"Rückfahrt 19:00","url":"https://booking.schneebeben.de/5/833"},
+  {"anbieter":"Intersport Räpple","titel":"Tagesfahrt Pitztal (Hochzeiger)","von":"2026-12-19","bis":"2026-12-19","ziel":"Hochzeiger Pitztal","typ":"Tagesfahrt","preis":90,"inkl":"Bus und Tagesskipass","zustiege":"Ludwigsburg 4:30, Leinfelden 4:45, Tübingen 4:45, Ditzingen 4:50, Reutlingen 5:00, Kirchheim/Teck 5:15","rueck":"Rückfahrt 15:45","url":"https://skiausfahrten.com/busreisen/pitztal-19-12-2026/"},
+  {"anbieter":"Schneebeben","titel":"Tagesskifahrt Samnaun/Ischgl","von":"2026-12-19","bis":"2026-12-19","ziel":"Ischgl/Samnaun","typ":"Tagesfahrt mit Party","preis":119.9,"inkl":"Bus, Tagesskipass, Goodie-Bag, Party","zustiege":"Viele Abfahrtsorte, Auswahl bei der Buchung","rueck":"Rückfahrt 19:00","url":"https://booking.schneebeben.de/5/834"},
+  {"anbieter":"Schneebeben","titel":"Ski-Wochenende Samnaun/Ischgl","von":"2026-12-19","bis":"2026-12-20","ziel":"Ischgl/Samnaun","typ":"Wochenende, 1 Nacht","preis":319.9,"inkl":"Bus, 2-Tages-Skipass, Übernachtung mit Frühstück, Party","zustiege":"Viele Abfahrtsorte, Auswahl bei der Buchung","rueck":"Rückfahrt So 16:30","url":"https://booking.schneebeben.de/5/848"},
+  {"anbieter":"Schneebeben","titel":"Tagesskifahrt Zauchensee/Flachau","von":"2026-12-26","bis":"2026-12-26","ziel":null,"typ":"Tagesfahrt mit Party","preis":99.9,"inkl":"Bus, Tagesskipass, Goodie-Bag, Party","zustiege":"Viele Abfahrtsorte, Auswahl bei der Buchung","rueck":"Rückfahrt 19:00","url":"https://booking.schneebeben.de/5/836"}
+ ]
+}

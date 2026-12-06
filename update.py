@@ -9,7 +9,7 @@ q = {
  "elevation": ",".join(str(round(a[5] + (a[6]-a[5])*0.6)) for a in AREAS),  # 60 % zwischen Tal und Berg
  "current": "snow_depth",
  "daily": "snowfall_sum,rain_sum,temperature_2m_max,temperature_2m_min,sunshine_duration,wind_speed_10m_max,weather_code",
- "past_days": 3, "forecast_days": 7, "timezone": "Europe/Berlin"}
+ "past_days": 3, "forecast_days": 14, "timezone": "Europe/Berlin"}
 url = "https://api.open-meteo.com/v1/forecast?" + urllib.parse.urlencode(q)
 d = json.load(urllib.request.urlopen(url, timeout=60))
 D = lambda x: x["daily"]
@@ -20,7 +20,7 @@ json.dump(out, open(os.path.join(here, "raw.json"), "w"))
 # Schneefall-Prognose von 4 Modellen
 ms = ["icon_seamless", "ecmwf_ifs025", "gfs_seamless", "meteofrance_seamless"]
 q2 = {k: q[k] for k in ("latitude", "longitude", "elevation", "timezone")}
-q2.update({"daily": "snowfall_sum", "models": ",".join(ms), "forecast_days": 7})
+q2.update({"daily": "snowfall_sum", "models": ",".join(ms), "forecast_days": 14})
 d2 = json.load(urllib.request.urlopen("https://api.open-meteo.com/v1/forecast?" + urllib.parse.urlencode(q2), timeout=60))
 rnd = lambda v: None if v is None else round(v, 1)
 json.dump({"t": d2[0]["daily"]["time"], "m": [[[rnd(v) for v in x["daily"].get("snowfall_sum_" + m, [])] for m in ms] for x in d2]},

@@ -30,4 +30,6 @@ AREAS = [
  ("Kronplatz","IT","Südtirol",46.7400,11.9500,950,2275,80,"€","https://www.kronplatz.com"),
  ("Livigno","IT","Lombardei",46.5400,10.1400,1816,2798,65,"€","https://www.skipasslivigno.com"),
  ("Cervinia","IT","Aostatal",45.9300,7.6300,1524,3480,70,"€","https://www.cervinia.it"),
+ ("Silvretta Montafon","AT","Vorarlberg",47.0300,9.9500,700,2430,72,"€","https://www.silvretta-montafon.at"),
+ ("Hochzeiger Pitztal","AT","Pitztal, Tirol",47.1500,10.7600,1450,2450,58,"€","https://www.hochzeiger.com"),
 ]
