@@ -201,7 +201,7 @@ footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 <button class="totop" id="totop" aria-label="Nach oben">↑</button>
 <header class="band"><div class="wrap">
   <h1 id="title">Ski-Radar</h1>
-  <p class="sub">Wo lohnt sich Skifahren gerade? Schnee, Neuschnee, Sonne, Temperatur und Wind für 32 Skigebiete in Deutschland, Österreich, der Schweiz und Italien.</p>
+  <p class="sub">Wo lohnt sich Skifahren gerade? Schnee, Neuschnee, Sonne, Temperatur und Wind für <span id="nar">34</span> Skigebiete in Deutschland, Österreich, der Schweiz und Italien.</p>
   <div class="hctl">
     <div class="grp"><span>Ansicht</span><div class="seg" id="mode"><button data-m="we" aria-pressed="true">Wochenende</button><button data-m="day" aria-pressed="false">Täglich</button></div></div>
     <button class="ftog" id="ftog" aria-expanded="false" aria-controls="ctl">Filter</button>
@@ -482,6 +482,7 @@ function kits(){
 }
 try{const k=JSON.parse(localStorage.getItem("skiradar-kit")||"{}");if(k.b)$("#budget").value=k.b;if(k.p)$("#pers").value=k.p;if(k.d)$("#dur").value=k.d}catch(e){}
 ["budget","pers","dur"].forEach(id=>$("#"+id).addEventListener(id==="budget"?"input":"change",kits));
+$("#nar").textContent=AREAS.length;
 $("#fxn").textContent=`Schweizer Preise sind mit dem EZB-Referenzkurs vom ${fmt(FX.datum)} in Euro umgerechnet (1 CHF = ${FX.CHF.toLocaleString("de-DE")} €).`;
 function strip(){
   const a=cur[0],t=nextTrip,k=bestKit,eu=v=>v.toLocaleString("de-DE",{maximumFractionDigits:2})+" €";

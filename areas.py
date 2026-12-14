@@ -32,4 +32,6 @@ AREAS = [
  ("Cervinia","IT","Aostatal",45.9300,7.6300,1524,3480,70,"€","https://www.cervinia.it"),
  ("Silvretta Montafon","AT","Vorarlberg",47.0300,9.9500,700,2430,72,"€","https://www.silvretta-montafon.at"),
  ("Hochzeiger Pitztal","AT","Pitztal, Tirol",47.1500,10.7600,1450,2450,58,"€","https://www.hochzeiger.com"),
+ ("Zillertal Arena","AT","Gerlos, Tirol/Salzburg",47.2250,12.0300,580,2500,74,"€","https://www.zillertalarena.com"),
+ ("Zauchensee","AT","Altenmarkt, Salzburg",47.3050,13.4430,1350,2188,77,"€","https://www.zauchensee.at"),
 ]
