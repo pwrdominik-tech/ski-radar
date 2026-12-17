@@ -36,4 +36,5 @@ EXTRA = [
  ("Jerzens",0.95,None),
  ("Gerlos",1.0,None),
  ("Altenmarkt",1.0,None),
+ ("Nauders",0.95,None),
 ]

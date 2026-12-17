@@ -34,4 +34,5 @@ AREAS = [
  ("Hochzeiger Pitztal","AT","Pitztal, Tirol",47.1500,10.7600,1450,2450,58,"€","https://www.hochzeiger.com"),
  ("Zillertal Arena","AT","Gerlos, Tirol/Salzburg",47.2250,12.0300,580,2500,74,"€","https://www.zillertalarena.com"),
  ("Zauchensee","AT","Altenmarkt, Salzburg",47.3050,13.4430,1350,2188,77,"€","https://www.zauchensee.at"),
+ ("Nauders","AT","Reschenpass, Tirol",46.8900,10.5000,1400,2750,66,"€","https://www.nauders.com"),
 ]
