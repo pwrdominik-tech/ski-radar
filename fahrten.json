@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-17",
+ "stand": "2026-12-21",
  "fahrten": [
   {
    "anbieter": "Intersport Räpple",
@@ -130,6 +130,19 @@
    "zustiege": "Viele Abfahrtsorte, Auswahl bei der Buchung",
    "rueck": "Rückfahrt So 16:30",
    "url": "https://booking.schneebeben.de/5/867"
+  },
+  {
+   "anbieter": "Schneebeben",
+   "titel": "Mountain Beats Festival Silvretta Montafon",
+   "von": "2027-01-16",
+   "bis": "2027-01-16",
+   "ziel": "Silvretta Montafon",
+   "typ": "Tagesfahrt mit Festival",
+   "preis": 119.9,
+   "inkl": "Bus, Tagesskipass, Festival-Ticket, Goodie-Bag",
+   "zustiege": "Viele Abfahrtsorte, Auswahl bei der Buchung",
+   "rueck": "Rückfahrt 19:00",
+   "url": "https://booking.schneebeben.de/5/830"
   }
  ]
 }
