@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-24",
+ "stand": "2026-12-28",
  "fahrten": [
   {
    "anbieter": "Intersport Räpple",
@@ -143,6 +143,32 @@
    "zustiege": "Viele Abfahrtsorte, Auswahl bei der Buchung",
    "rueck": "Rückfahrt 19:00",
    "url": "https://booking.schneebeben.de/5/830"
+  },
+  {
+   "anbieter": "Schneebeben",
+   "titel": "Tagesskifahrt St. Moritz",
+   "von": "2027-01-23",
+   "bis": "2027-01-23",
+   "ziel": "St. Moritz",
+   "typ": "Tagesfahrt mit Party",
+   "preis": 99.9,
+   "inkl": "Bus, Tagesskipass, Goodie-Bag, Party",
+   "zustiege": "Viele Abfahrtsorte, Auswahl bei der Buchung",
+   "rueck": "Rückfahrt 19:00",
+   "url": "https://booking.schneebeben.de/5/851"
+  },
+  {
+   "anbieter": "Schneebeben",
+   "titel": "Tagesskifahrt Kitzsteinhorn/Kaprun",
+   "von": "2027-01-23",
+   "bis": "2027-01-23",
+   "ziel": "Kitzsteinhorn Kaprun",
+   "typ": "Tagesfahrt ohne Party",
+   "preis": 99.9,
+   "inkl": "Bus und Tagesskipass",
+   "zustiege": "Viele Abfahrtsorte, Auswahl bei der Buchung",
+   "rueck": "Frühe Rückfahrt nach 9 Stunden",
+   "url": "https://booking.schneebeben.de/5/863"
   }
  ]
 }
